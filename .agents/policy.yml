@@ -1,0 +1,20 @@
+version: 1
+base: develop
+remote: origin
+integrate: pr
+merge: auto
+merge_auto_classes: [T1, T2]
+t1:
+  - docs/**
+  - README.md
+limits: { lines: 60, files: 3 }
+checks:
+  - just check
+merge_checks:
+  - git diff --check HEAD
+  - just check
+merge_protected:
+  - .agents/**
+  - .github/**
+  - AGENTS.md
+  - docs/credentials/**
