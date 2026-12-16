@@ -37,3 +37,11 @@ docs/credentials/*.pdf
 
 # Export temporal del perfil de LinkedIn
 docs/Profile.pdf
+
+# Capa local de agentes (nunca versionar)
+.env.*
+!.env.example
+!*.local.example
+*.local.json
+CLAUDE.local.md
+.claude/settings.local.json
