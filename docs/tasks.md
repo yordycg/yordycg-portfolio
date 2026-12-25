@@ -49,12 +49,12 @@
 **Depende de:** Fase 1. No bloquea Fases 3–6.
 **Criterio de salida:** ambas páginas completas, con hreflang, canonical y sitemap. La versión EN se publica cuando el autor pueda sostener una entrevista técnica en inglés; no antes, no por certificado.
 
-- [ ] F2.1 Definir estructura `src/index.html` + `src/en/index.html`.
-- [ ] F2.2 Traducir todo el contenido.
-- [ ] F2.3 Añadir selector de idioma.
-- [ ] F2.4 Configurar hreflang, x-default y canonical por idioma.
-- [ ] F2.5 Actualizar sitemap con ambas URLs.
-- [ ] F2.6 QA de paridad ES/EN.
+- [ ] [YP-F21] #P3 Definir estructura `src/index.html` + `src/en/index.html`.
+- [ ] [YP-F22] #P3 Traducir todo el contenido.
+- [ ] [YP-F23] #P3 Añadir selector de idioma.
+- [ ] [YP-F24] #P3 Configurar hreflang, x-default y canonical por idioma.
+- [ ] [YP-F25] #P3 Actualizar sitemap con ambas URLs.
+- [ ] [YP-F26] #P3 QA de paridad ES/EN.
 
 ## Proyectos — evaluación final
 
@@ -69,19 +69,19 @@
 
 ### Pendiente de este repositorio
 
-- [ ] P1.4 `arriendo-canchas v2.0`: tag, tests verdes en CI, demo y `docs/caso-de-estudio.md`.
-- [ ] P1.5 Decisión sobre `sistemaVeterinario`: archivar o rescatar con timebox. Con D18 hoy no pasa el gate; queda visible con el stack corregido hasta que se decida.
-- [ ] P1.6 Capturas reales y retiro de los placeholders `PREVIEW` (`project-2.webp`, `project-3.webp`).
-- [ ] P1.7 Caso de estudio en el sitio: adaptar el copy desde `docs/caso-de-estudio.md`.
-- [ ] P1.8 Prueba de defensa por proyecto: explicar una parte del código y modificarla sin IA.
+- [ ] [YP-P14] #P1 `arriendo-canchas v2.0`: tag, tests verdes en CI, demo y `docs/caso-de-estudio.md`.
+- [ ] [YP-P15] #P2 Decisión sobre `sistemaVeterinario`: archivar o rescatar con timebox. Con D18 hoy no pasa el gate; queda visible con el stack corregido hasta que se decida.
+- [ ] [YP-P16] #P1 Capturas reales y retiro de los placeholders `PREVIEW` (`project-2.webp`, `project-3.webp`).
+- [ ] [YP-P17] #P2 Caso de estudio en el sitio: adaptar el copy desde `docs/caso-de-estudio.md`.
+- [ ] [YP-P18] #P2 Prueba de defensa por proyecto: explicar una parte del código y modificarla sin IA.
 
 > `biblioteca-viva` no entra como tarjeta técnica: es un proyecto de proceso (requisitos, diseño, QA y trazabilidad) en Node/Express, con el mismo dominio que `arriendo-canchas`. Su lugar es una tarjeta propia que muestre el proceso y el trabajo en equipo; su código es un demostrador, no profundidad de ingeniería.
 
 ## Backlog
 
-- [ ] Proyecto Go con tests y README.
-- [ ] Dominio propio (2027–2028; checklist en `docs/domain-migration.md`).
-- [ ] Privacidad: pedir a soporte de GitHub la purga de vistas cacheadas del commit antiguo del certificado.
+- [ ] [YP-B01] #P3 Proyecto Go con tests y README.
+- [ ] [YP-B02] #P3 Dominio propio (2027–2028; checklist en `docs/domain-migration.md`).
+- [ ] [YP-B03] #P2 Privacidad: pedir a soporte de GitHub la purga de vistas cacheadas del commit antiguo del certificado.
 
 ## Historial
 
