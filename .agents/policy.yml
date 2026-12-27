@@ -18,3 +18,4 @@ merge_protected:
   - .github/**
   - AGENTS.md
   - docs/credentials/**
+  - src/**
