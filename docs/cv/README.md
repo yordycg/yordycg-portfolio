@@ -1,7 +1,8 @@
 # CV — fuente editable
 
-El CV publicado vive en `src/assets/yordy-carmona-cv.pdf`.
-La fuente editable vive aquí, fuera del deploy:
+El CV publicado (`src/assets/yordy-carmona-cv.pdf`) es un artefacto derivado:
+no se versiona en Git. CI lo regenera y verifica en cada PR, y el deploy lo
+genera antes de publicar. La fuente editable vive aquí, fuera del deploy:
 
 - `index.html` — contenido.
 - `cv.css` — estilos de impresión.
@@ -13,7 +14,13 @@ La fuente editable vive aquí, fuera del deploy:
 npm run cv
 ```
 
-El comando escribe directamente en `src/assets/yordy-carmona-cv.pdf`.
+El comando escribe directamente en `src/assets/yordy-carmona-cv.pdf` (ruta
+ignorada por Git). Para verificar que el PDF y los screenshots son válidos y no
+están versionados:
+
+```bash
+npm run verify:derived
+```
 
 ## Reglas ATS
 

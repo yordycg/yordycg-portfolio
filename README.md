@@ -2,11 +2,7 @@
 
 Personal portfolio built with a "Vanilla Web" stack.
 
-[Live site](https://yordycg.github.io/yordycg-portfolio/) ·
-[Desktop screenshot](docs/screenshots/home-desktop.webp) ·
-[Mobile screenshot](docs/screenshots/home-mobile.webp)
-
-![Portfolio home](docs/screenshots/home-desktop.webp)
+[Live site](https://yordycg.github.io/yordycg-portfolio/)
 
 ## Philosophy
 
@@ -36,7 +32,7 @@ src/                  published site
   css/main.css
   js/app.js
   assets/             fonts, images, favicon, CV
-docs/                 content, CV source, screenshots and guides
+docs/                 content, CV source and guides
 scripts/              dev server, CV, screenshots, OG and QA
 .github/              CI, deploy and Dependabot
 nginx.conf            security headers and 404 handling
@@ -80,26 +76,31 @@ the built `src/` directory on port 8080.
 | `npm run links` | Internal link checker |
 | `npm run a11y` | axe on index and 404 |
 | `npm run lighthouse` | Lighthouse CI |
-| `npm run cv` | Regenerate the CV PDF |
-| `npm run screenshots` | Regenerate README screenshots |
+| `npm run cv` | Regenerate the derived CV PDF |
+| `npm run screenshots` | Regenerate the derived screenshots |
+| `npm run verify:derived` | Verify generated artifacts and that none are tracked |
 | `npm run og` | Regenerate the Open Graph image |
 | `npm run audit:runtime` | Verify there are no runtime dependencies |
 
-`npm run a11y` and `npm run lighthouse` need Chromium/Chrome. In CI they run
-through Playwright Chromium.
+`npm run cv`, `npm run screenshots`, `npm run a11y` and `npm run lighthouse`
+need Chromium/Chrome. In CI they run through Playwright Chromium. The CV PDF
+(`src/assets/yordy-carmona-cv.pdf`) and screenshots (`docs/screenshots/`) are
+derived artifacts ignored by Git; CI regenerates and verifies them.
 
 ## CV
 
 The editable source is `docs/cv/index.html` and `docs/cv/cv.css`. The published
-PDF is generated with:
+PDF is a derived artifact generated with:
 
 ```bash
 npm run cv
 ```
 
-The CV is single-column, ATS-friendly, one A4 page, uses standard TrueType
-fonts and has no photo, tables or icons. See `docs/cv/README.md` for editing
-rules and validation.
+CI regenerates and verifies it on every PR, and the deploy workflow builds it
+before publishing GitHub Pages. Run `npm run cv` locally before `npm run links`
+or `just prod`. The CV is single-column, ATS-friendly, one A4 page, uses
+standard TrueType fonts and has no photo, tables or icons. See
+`docs/cv/README.md` for editing rules and validation.
 
 ## Documentation
 

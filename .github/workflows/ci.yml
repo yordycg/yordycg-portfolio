@@ -37,9 +37,6 @@ jobs:
       - name: Runtime dependency audit
         run: npm run audit:runtime
 
-      - name: Link checker
-        run: npm run links
-
   browser:
     name: Accessibility and Lighthouse
     needs: quality
@@ -66,8 +63,27 @@ jobs:
           CHROME_PATH=$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")
           echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
 
+      - name: Generate derived artifacts
+        run: |
+          npm run cv
+          npm run screenshots
+
+      - name: Verify derived artifacts
+        run: npm run verify:derived
+
+      - name: Link checker
+        run: npm run links
+
       - name: Accessibility (axe)
         run: npm run a11y
 
       - name: Lighthouse CI
         run: npm run lighthouse
+
+      - name: Upload derived artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: derived-artifacts
+          path: |
+            src/assets/yordy-carmona-cv.pdf
+            docs/screenshots/

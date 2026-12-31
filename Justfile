@@ -7,7 +7,7 @@ default:
 dev:
   @bash scripts/dev.sh
 
-prod:
+prod: cv
   {{ENGINE}} compose up --build
 
 lint:
