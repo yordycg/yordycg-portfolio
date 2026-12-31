@@ -21,7 +21,8 @@
     "audit:runtime": "npm audit --omit=dev",
     "check": "npm run lint && npm run format:check && npm run html",
     "cv": "node scripts/cv.mjs",
-    "screenshots": "node scripts/screenshot.mjs"
+    "screenshots": "node scripts/screenshot.mjs",
+    "verify:derived": "node scripts/verify-derived.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

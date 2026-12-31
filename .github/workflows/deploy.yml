@@ -38,9 +38,6 @@ jobs:
       - name: Runtime dependency audit
         run: npm run audit:runtime
 
-      - name: Link checker
-        run: npm run links
-
   deploy:
     name: Deploy
     needs: quality
@@ -51,6 +48,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate derived artifacts
+        run: |
+          npm run cv
+          npm run screenshots
+
+      - name: Verify derived artifacts
+        run: npm run verify:derived
+
+      - name: Link checker
+        run: npm run links
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

@@ -45,3 +45,7 @@ docs/Profile.pdf
 *.local.json
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Artefactos derivados (scripts/cv.mjs y scripts/screenshot.mjs)
+/src/assets/yordy-carmona-cv.pdf
+/docs/screenshots/
